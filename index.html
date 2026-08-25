@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VehicleCare - Vehicle Service Management System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    transition: 0.3s;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 25px 15px;
+    z-index: 100;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h2 {
+    color: #38bdf8;
+    font-size: 25px;
+}
+
+.logo p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.menu button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 13px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #0284c7;
+    color: white;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    margin-left: 240px;
+    padding: 25px;
+}
+
+.topbar {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar h1 {
+    color: #0f172a;
+    font-size: 24px;
+}
+
+.date-display {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ================= SECTIONS ================= */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* ================= CARDS ================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.card .number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.blue {
+    color: #0284c7;
+}
+
+.green {
+    color: #16a34a;
+}
+
+.orange {
+    color: #ea580c;
+}
+
+.red {
+    color: #dc2626;
+}
+
+/* ================= PANEL ================= */
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.panel-header h2 {
+    color: #0f172a;
+    font-size: 20px;
+}
+
+/* ================= FORMS ================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #0284c7;
+}
+
+.btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #0284c7;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0369a1;
+}
+
+.btn-success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-warning {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.btn-dark {
+    background: #334155;
+    color: white;
+}
+
+/* ================= TABLE ================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+}
+
+td {
+    font-size: 13px;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* ================= STATUS ================= */
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.search-box input {
+    max-width: 350px;
+}
+
+/* ================= EMPTY ================= */
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #94a3b8;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.summary-box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.summary-box h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.summary-box strong {
+    font-size: 25px;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark {
+    background: #020617;
+    color: #e2e8f0;
+}
+
+body.dark .topbar,
+body.dark .card,
+body.dark .panel {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark .topbar h1,
+body.dark .panel-header h2 {
+    color: white;
+}
+
+body.dark input,
+body.dark select {
+    background: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark th {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+
+body.dark td {
+    border-color: #334155;
+}
+
+body.dark tr:hover {
+    background: #1e293b;
+}
+
+body.dark .summary-box {
+    background: #1e293b;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .menu {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .menu button {
+        min-width: 130px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>VehicleCare</h2>
+        <p>Vehicle Service Management</p>
+    </div>
+
+    <div class="menu">
+
+        <button class="active"
+                onclick="showSection('dashboard', this)">
+            🏠 Dashboard
+        </button>
+
+        <button onclick="showSection('customers', this)">
+            👤 Customers
+        </button>
+
+        <button onclick="showSection('vehicles', this)">
+            🚗 Vehicles
+        </button>
+
+        <button onclick="showSection('services', this)">
+            🔧 Services
+        </button>
+
+        <button onclick="showSection('billing', this)">
+            💰 Billing
+        </button>
+
+        <button onclick="showSection('reports', this)">
+            📊 Reports
+        </button>
+
+        <button onclick="toggleDarkMode()">
+            🌙 Dark Mode
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <div class="date-display"
+             id="currentDate">
+        </div>
+
+    </div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard"
+         class="section active">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <div class="number blue"
+                 id="totalCustomers">
+                0
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Total Vehicles</h3>
+            <div class="number blue"
+                 id="totalVehicles">
+                0
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Active Services</h3>
+            <div class="number orange"
+                 id="activeServices">
+                0
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <div class="number green"
+                 id="totalRevenue">
+                ₹0
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Recent Service Records
+            </h2>
+
+            <button class="btn btn-primary"
+                    onclick="showSection('services')">
+                + New Service
+            </button>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="dashboardServices">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CUSTOMERS ================= -->
+
+<section id="customers"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Add Customer</h2>
+        </div>
+
+        <form id="customerForm">
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Customer Name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Phone Number"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Email Address"
+                >
+
+            </div>
+
+            <br>
+
+            <button class="btn btn-primary"
+                    type="submit">
+                + Add Customer
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Customer List</h2>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="customerSearch"
+                placeholder="Search customer..."
+                oninput="renderCustomers()"
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="customersTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= VEHICLES ================= -->
+
+<section id="vehicles"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Register Vehicle</h2>
+        </div>
+
+        <form id="vehicleForm">
+
+            <div class="form-grid">
+
+                <select id="vehicleCustomer"
+                        required>
+
+                    <option value="">
+                        Select Customer
+                    </option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="vehicleNumber"
+                    placeholder="Vehicle Number"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="vehicleModel"
+                    placeholder="Vehicle Model"
+                    required
+                >
+
+                <select id="vehicleType">
+
+                    <option value="Car">
+                        Car
+                    </option>
+
+                    <option value="Bike">
+                        Bike
+                    </option>
+
+                    <option value="SUV">
+                        SUV
+                    </option>
+
+                    <option value="Van">
+                        Van
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="vehicleYear"
+                    placeholder="Manufacturing Year"
+                >
+
+            </div>
+
+            <br>
+
+            <button class="btn btn-primary"
+                    type="submit">
+                + Register Vehicle
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Vehicle List</h2>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="vehicleSearch"
+                placeholder="Search vehicle..."
+                oninput="renderVehicles()"
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle No.</th>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Owner</th>
+                        <th>Year</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="vehiclesTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section id="services"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Create Service Record</h2>
+        </div>
+
+        <form id="serviceForm">
+
+            <div class="form-grid">
+
+                <select id="serviceVehicle"
+                        required>
+
+                    <option value="">
+                        Select Vehicle
+                    </option>
+
+                </select>
+
+                <select id="serviceType"
+                        required>
+
+                    <option value="">
+                        Select Service
+                    </option>
+
+                    <option value="General Service">
+                        General Service
+                    </option>
+
+                    <option value="Oil Change">
+                        Oil Change
+                    </option>
+
+                    <option value="Brake Service">
+                        Brake Service
+                    </option>
+
+                    <option value="Engine Repair">
+                        Engine Repair
+                    </option>
+
+                    <option value="AC Service">
+                        AC Service
+                    </option>
+
+                    <option value="Tyre Replacement">
+                        Tyre Replacement
+                    </option>
+
+                    <option value="Battery Replacement">
+                        Battery Replacement
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="serviceDate"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="serviceAmount"
+                    placeholder="Service Amount"
+                    min="0"
+                    required
+                >
+
+                <select id="serviceStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+            <br>
+
+            <button class="btn btn-primary"
+                    type="submit">
+                + Add Service
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Service Records</h2>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="serviceSearch"
+                placeholder="Search service..."
+                oninput="renderServices()"
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="servicesTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BILLING ================= -->
+
+<section id="billing"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Billing Summary
+            </h2>
+
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+
+                <h3>Total Revenue</h3>
+
+                <strong class="green"
+                        id="billingRevenue">
+                    ₹0
+                </strong>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h3>Completed Services</h3>
+
+                <strong id="billingCompleted">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h3>Pending Services</h3>
+
+                <strong class="orange"
+                        id="billingPending">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Payment Records</h2>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="billingTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REPORTS ================= -->
+
+<section id="reports"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Service Reports</h2>
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+
+                <h3>Total Customers</h3>
+
+                <strong id="reportCustomers">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h3>Total Vehicles</h3>
+
+                <strong id="reportVehicles">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h3>Total Services</h3>
+
+                <strong id="reportServices">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>All Service Reports</h2>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Owner</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportsTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let customers =
+    JSON.parse(localStorage.getItem("vehiclecare_customers")) || [];
+
+let vehicles =
+    JSON.parse(localStorage.getItem("vehiclecare_vehicles")) || [];
+
+let services =
+    JSON.parse(localStorage.getItem("vehiclecare_services")) || [];
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+document.getElementById("serviceDate").value =
+    new Date().toISOString().split("T")[0];
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function showSection(sectionId, button = null) {
+
+    document.querySelectorAll(".section")
+        .forEach(section => {
+            section.classList.remove("active");
+        });
+
+    document.getElementById(sectionId)
+        .classList.add("active");
+
+    document.querySelectorAll(".menu button")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    const titles = {
+
+        dashboard: "Dashboard",
+
+        customers: "Customers",
+
+        vehicles: "Vehicles",
+
+        services: "Vehicle Services",
+
+        billing: "Billing",
+
+        reports: "Reports"
+
+    };
+
+    document.getElementById("pageTitle")
+        .textContent = titles[sectionId];
+
+    if (sectionId === "dashboard") {
+        updateDashboard();
+    }
+
+    if (sectionId === "customers") {
+        renderCustomers();
+    }
+
+    if (sectionId === "vehicles") {
+        updateCustomerDropdown();
+        renderVehicles();
+    }
+
+    if (sectionId === "services") {
+        updateVehicleDropdown();
+        renderServices();
+    }
+
+    if (sectionId === "billing") {
+        renderBilling();
+    }
+
+    if (sectionId === "reports") {
+        renderReports();
+    }
+}
+
+
+/* =====================================================
+   SAVE DATA
+===================================================== */
+
+function saveData() {
+
+    localStorage.setItem(
+        "vehiclecare_customers",
+        JSON.stringify(customers)
+    );
+
+    localStorage.setItem(
+        "vehiclecare_vehicles",
+        JSON.stringify(vehicles)
+    );
+
+    localStorage.setItem(
+        "vehiclecare_services",
+        JSON.stringify(services)
+    );
+}
+
+
+/* =====================================================
+   CUSTOMER
+===================================================== */
+
+document.getElementById("customerForm")
+    .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const name =
+            document.getElementById("customerName")
+                .value.trim();
+
+        const phone =
+            document.getElementById("customerPhone")
+                .value.trim();
+
+        const email =
+            document.getElementById("customerEmail")
+                .value.trim();
+
+        const customer = {
+
+            id: Date.now(),
+
+            name: name,
+
+            phone: phone,
+
+            email: email
+
+        };
+
+        customers.push(customer);
+
+        saveData();
+
+        this.reset();
+
+        renderCustomers();
+
+        updateCustomerDropdown();
+
+        updateDashboard();
+
+        alert("Customer added successfully!");
+
+    });
+
+
+function renderCustomers() {
+
+    const table =
+        document.getElementById("customersTable");
+
+    const search =
+        document.getElementById("customerSearch")
+            .value
+            .toLowerCase();
+
+    const filtered =
+        customers.filter(customer =>
+
+            customer.name
+                .toLowerCase()
+                .includes(search) ||
+
+            customer.phone
+                .toLowerCase()
+                .includes(search) ||
+
+            customer.email
+                .toLowerCase()
+                .includes(search)
+
+        );
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5"
+                    class="empty">
+                    No customers found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML =
+        filtered.map((customer, index) => `
+
+            <tr>
+
+                <td>${index + 1}</td>
+
+                <td>${escapeHTML(customer.name)}</td>
+
+                <td>${escapeHTML(customer.phone)}</td>
+
+                <td>${escapeHTML(customer.email || "-")}</td>
+
+                <td>
+
+                    <button
+                        class="btn btn-danger"
+                        onclick="deleteCustomer(${customer.id})">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+function deleteCustomer(id) {
+
+    const customer =
+        customers.find(c => c.id === id);
+
+    if (!customer) return;
+
+    if (!confirm(
+        `Delete ${customer.name}?`
+    )) {
+        return;
+    }
+
+    customers =
+        customers.filter(c => c.id !== id);
+
+    /* Remove associated vehicles */
+
+    const customerVehicles =
+        vehicles.filter(v => v.customerId === id)
+            .map(v => v.id);
+
+    vehicles =
+        vehicles.filter(v => v.customerId !== id);
+
+    /* Remove associated services */
+
+    services =
+        services.filter(s =>
+            !customerVehicles.includes(s.vehicleId)
+        );
+
+    saveData();
+
+    renderCustomers();
+    renderVehicles();
+    renderServices();
+
+    updateCustomerDropdown();
+    updateVehicleDropdown();
+
+    updateDashboard();
+
+}
+
+
+/* =====================================================
+   VEHICLES
+===================================================== */
+
+function updateCustomerDropdown() {
+
+    const select =
+        document.getElementById("vehicleCustomer");
+
+    select.innerHTML =
+        `<option value="">
+            Select Customer
+        </option>`;
+
+    customers.forEach(customer => {
+
+        select.innerHTML += `
+
+            <option value="${customer.id}">
+                ${escapeHTML(customer.name)}
+            </option>
+
+        `;
+
+    });
+
+}
+
+
+document.getElementById("vehicleForm")
+    .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const customerId =
+            Number(
+                document.getElementById("vehicleCustomer")
+                    .value
+            );
+
+        const number =
+            document.getElementById("vehicleNumber")
+                .value.trim();
+
+        const model =
+            document.getElementById("vehicleModel")
+                .value.trim();
+
+        const type =
+            document.getElementById("vehicleType")
+                .value;
+
+        const year =
+            document.getElementById("vehicleYear")
+                .value.trim();
+
+        if (!customerId) {
+
+            alert("Please select a customer.");
+
+            return;
+
+        }
+
+        const duplicate =
+            vehicles.some(v =>
+                v.number.toLowerCase() ===
+                number.toLowerCase()
+            );
+
+        if (duplicate) {
+
+            alert(
+                "Vehicle number already exists."
+            );
+
+            return;
+
+        }
+
+        vehicles.push({
+
+            id: Date.now(),
+
+            customerId: customerId,
+
+            number: number,
+
+            model: model,
+
+            type: type,
+
+            year: year
+
+        });
+
+        saveData();
+
+        this.reset();
+
+        renderVehicles();
+
+        updateVehicleDropdown();
+
+        updateDashboard();
+
+        alert(
+            "Vehicle registered successfully!"
+        );
+
+    });
+
+
+function renderVehicles() {
+
+    const table =
+        document.getElementById("vehiclesTable");
+
+    const search =
+        document.getElementById("vehicleSearch")
+            .value
+            .toLowerCase();
+
+    const filtered =
+        vehicles.filter(vehicle => {
+
+            const customer =
+                customers.find(
+                    c => c.id === vehicle.customerId
+                );
+
+            const customerName =
+                customer ? customer.name : "";
+
+            return (
+
+                vehicle.number
+                    .toLowerCase()
+                    .includes(search) ||
+
+                vehicle.model
+                    .toLowerCase()
+                    .includes(search) ||
+
+                customerName
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+        });
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="empty">
+                    No vehicles found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        filtered.map(vehicle => {
+
+            const customer =
+                customers.find(
+                    c => c.id === vehicle.customerId
+                );
+
+            return `
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            ${escapeHTML(vehicle.number)}
+                        </strong>
+                    </td>
+
+                    <td>
+                        ${escapeHTML(vehicle.model)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(vehicle.type)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            customer
+                                ? customer.name
+                                : "Unknown"
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(vehicle.year || "-")}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="deleteVehicle(${vehicle.id})">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+
+function deleteVehicle(id) {
+
+    const vehicle =
+        vehicles.find(v => v.id === id);
+
+    if (!vehicle) return;
+
+    if (!confirm(
+        `Delete vehicle ${vehicle.number}?`
+    )) {
+        return;
+    }
+
+    vehicles =
+        vehicles.filter(v => v.id !== id);
+
+    services =
+        services.filter(
+            s => s.vehicleId !== id
+        );
+
+    saveData();
+
+    renderVehicles();
+    renderServices();
+
+    updateVehicleDropdown();
+
+    updateDashboard();
+
+}
+
+
+/* =====================================================
+   SERVICE
+===================================================== */
+
+function updateVehicleDropdown() {
+
+    const select =
+        document.getElementById("serviceVehicle");
+
+    select.innerHTML =
+        `<option value="">
+            Select Vehicle
+        </option>`;
+
+    vehicles.forEach(vehicle => {
+
+        const customer =
+            customers.find(
+                c => c.id === vehicle.customerId
+            );
+
+        select.innerHTML += `
+
+            <option value="${vehicle.id}">
+
+                ${escapeHTML(vehicle.number)}
+                -
+                ${escapeHTML(vehicle.model)}
+
+                ${
+                    customer
+                        ? " (" +
+                          escapeHTML(customer.name) +
+                          ")"
+                        : ""
+                }
+
+            </option>
+
+        `;
+
+    });
+
+}
+
+
+document.getElementById("serviceForm")
+    .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const vehicleId =
+            Number(
+                document.getElementById("serviceVehicle")
+                    .value
+            );
+
+        const serviceType =
+            document.getElementById("serviceType")
+                .value;
+
+        const date =
+            document.getElementById("serviceDate")
+                .value;
+
+        const amount =
+            Number(
+                document.getElementById("serviceAmount")
+                    .value
+            );
+
+        const status =
+            document.getElementById("serviceStatus")
+                .value;
+
+        if (!vehicleId) {
+
+            alert("Please select a vehicle.");
+
+            return;
+
+        }
+
+        services.push({
+
+            id: Date.now(),
+
+            vehicleId: vehicleId,
+
+            type: serviceType,
+
+            date: date,
+
+            amount: amount,
+
+            status: status
+
+        });
+
+        saveData();
+
+        this.reset();
+
+        document.getElementById("serviceDate")
+            .value =
+            new Date()
+                .toISOString()
+                .split("T")[0];
+
+        renderServices();
+
+        updateDashboard();
+
+        renderBilling();
+
+        renderReports();
+
+        alert(
+            "Service record added successfully!"
+        );
+
+    });
+
+
+function getStatusClass(status) {
+
+    if (status === "Pending")
+        return "status-pending";
+
+    if (status === "In Progress")
+        return "status-progress";
+
+    if (status === "Completed")
+        return "status-completed";
+
+    return "status-cancelled";
+
+}
+
+
+function renderServices() {
+
+    const table =
+        document.getElementById("servicesTable");
+
+    const search =
+        document.getElementById("serviceSearch")
+            .value
+            .toLowerCase();
+
+    const filtered =
+        services.filter(service => {
+
+            const vehicle =
+                vehicles.find(
+                    v => v.id === service.vehicleId
+                );
+
+            const customer =
+                vehicle
+                    ? customers.find(
+                        c =>
+                        c.id === vehicle.customerId
+                    )
+                    : null;
+
+            return (
+
+                service.type
+                    .toLowerCase()
+                    .includes(search) ||
+
+                (vehicle &&
+                    vehicle.number
+                        .toLowerCase()
+                        .includes(search)) ||
+
+                (vehicle &&
+                    vehicle.model
+                        .toLowerCase()
+                        .includes(search)) ||
+
+                (customer &&
+                    customer.name
+                        .toLowerCase()
+                        .includes(search))
+
+            );
+
+        });
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7"
+                    class="empty">
+                    No service records found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        filtered.map(service => {
+
+            const vehicle =
+                vehicles.find(
+                    v => v.id === service.vehicleId
+                );
+
+            const customer =
+                vehicle
+                    ? customers.find(
+                        c =>
+                        c.id === vehicle.customerId
+                    )
+                    : null;
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${
+                            vehicle
+                                ? escapeHTML(
+                                    vehicle.number
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            customer
+                                ? escapeHTML(
+                                    customer.name
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.type)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.date)}
+                    </td>
+
+                    <td>
+                        ₹${service.amount.toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+
+                        <span class="status
+                            ${getStatusClass(
+                                service.status
+                            )}">
+
+                            ${escapeHTML(
+                                service.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="deleteService(${service.id})">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+
+function deleteService(id) {
+
+    if (!confirm(
+        "Delete this service record?"
+    )) {
+        return;
+    }
+
+    services =
+        services.filter(
+            service => service.id !== id
+        );
+
+    saveData();
+
+    renderServices();
+
+    updateDashboard();
+
+    renderBilling();
+
+    renderReports();
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function updateDashboard() {
+
+    document.getElementById("totalCustomers")
+        .textContent =
+        customers.length;
+
+    document.getElementById("totalVehicles")
+        .textContent =
+        vehicles.length;
+
+    const active =
+        services.filter(
+            s =>
+            s.status === "Pending" ||
+            s.status === "In Progress"
+        ).length;
+
+    document.getElementById("activeServices")
+        .textContent =
+        active;
+
+    const revenue =
+        services
+            .filter(
+                s => s.status === "Completed"
+            )
+            .reduce(
+                (sum, s) =>
+                    sum + Number(s.amount),
+                0
+            );
+
+    document.getElementById("totalRevenue")
+        .textContent =
+        "₹" +
+        revenue.toLocaleString("en-IN");
+
+
+    const table =
+        document.getElementById(
+            "dashboardServices"
+        );
+
+    const recent =
+        [...services]
+            .sort(
+                (a, b) =>
+                    new Date(b.date) -
+                    new Date(a.date)
+            )
+            .slice(0, 8);
+
+    if (recent.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="empty">
+                    No service records available.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        recent.map(service => {
+
+            const vehicle =
+                vehicles.find(
+                    v => v.id === service.vehicleId
+                );
+
+            const customer =
+                vehicle
+                    ? customers.find(
+                        c =>
+                        c.id === vehicle.customerId
+                    )
+                    : null;
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${
+                            vehicle
+                                ? escapeHTML(
+                                    vehicle.number
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            customer
+                                ? escapeHTML(
+                                    customer.name
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.type)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.date)}
+                    </td>
+
+                    <td>
+
+                        <span class="status
+                            ${getStatusClass(
+                                service.status
+                            )}">
+
+                            ${escapeHTML(
+                                service.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ₹${service.amount.toLocaleString("en-IN")}
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =====================================================
+   BILLING
+===================================================== */
+
+function renderBilling() {
+
+    const completed =
+        services.filter(
+            s => s.status === "Completed"
+        );
+
+    const pending =
+        services.filter(
+            s =>
+            s.status === "Pending" ||
+            s.status === "In Progress"
+        );
+
+    const revenue =
+        completed.reduce(
+            (sum, service) =>
+                sum + Number(service.amount),
+            0
+        );
+
+    document.getElementById("billingRevenue")
+        .textContent =
+        "₹" +
+        revenue.toLocaleString("en-IN");
+
+    document.getElementById("billingCompleted")
+        .textContent =
+        completed.length;
+
+    document.getElementById("billingPending")
+        .textContent =
+        pending.length;
+
+
+    const table =
+        document.getElementById(
+            "billingTable"
+        );
+
+    if (services.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="empty">
+                    No payment records.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        services.map(service => {
+
+            const vehicle =
+                vehicles.find(
+                    v => v.id === service.vehicleId
+                );
+
+            const customer =
+                vehicle
+                    ? customers.find(
+                        c =>
+                        c.id === vehicle.customerId
+                    )
+                    : null;
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${
+                            vehicle
+                                ? escapeHTML(
+                                    vehicle.number
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            customer
+                                ? escapeHTML(
+                                    customer.name
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.type)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.date)}
+                    </td>
+
+                    <td>
+                        ₹${service.amount.toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+
+                        <span class="status
+                            ${getStatusClass(
+                                service.status
+                            )}">
+
+                            ${escapeHTML(
+                                service.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =====================================================
+   REPORTS
+===================================================== */
+
+function renderReports() {
+
+    document.getElementById("reportCustomers")
+        .textContent =
+        customers.length;
+
+    document.getElementById("reportVehicles")
+        .textContent =
+        vehicles.length;
+
+    document.getElementById("reportServices")
+        .textContent =
+        services.length;
+
+
+    const table =
+        document.getElementById(
+            "reportsTable"
+        );
+
+    if (services.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="empty">
+                    No reports available.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        services.map(service => {
+
+            const vehicle =
+                vehicles.find(
+                    v => v.id === service.vehicleId
+                );
+
+            const customer =
+                vehicle
+                    ? customers.find(
+                        c =>
+                        c.id === vehicle.customerId
+                    )
+                    : null;
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${
+                            vehicle
+                                ? escapeHTML(
+                                    vehicle.number
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            customer
+                                ? escapeHTML(
+                                    customer.name
+                                  )
+                                : "-"
+                        }
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.type)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(service.date)}
+                    </td>
+
+                    <td>
+                        ₹${service.amount.toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+
+                        <span class="status
+                            ${getStatusClass(
+                                service.status
+                            )}">
+
+                            ${escapeHTML(
+                                service.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark =
+        document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "vehiclecare_darkmode",
+        isDark
+    );
+
+}
+
+
+/* Restore dark mode */
+
+if (
+    localStorage.getItem(
+        "vehiclecare_darkmode"
+    ) === "true"
+) {
+
+    document.body.classList.add("dark");
+
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+updateCustomerDropdown();
+
+updateVehicleDropdown();
+
+renderCustomers();
+
+renderVehicles();
+
+renderServices();
+
+renderBilling();
+
+renderReports();
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
